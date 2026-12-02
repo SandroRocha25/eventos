@@ -1,0 +1,1 @@
+Pasta onde o Apache guarda os logs (error.log e access.log).
