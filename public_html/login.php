@@ -74,7 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <button type="submit">Entrar</button>
     </form>
-
+        <p><a href="recuperar.php">Esqueceu-se da password?</a></p>
     <p>Ainda não tem conta? <a href="registo.php">Registe-se</a></p>
 </body>
 </html>
