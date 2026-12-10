@@ -1,0 +1,248 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: #f4f5f7;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #1a56db;
+}
+
+.contentor {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+main.contentor {
+    flex: 1;
+    padding-top: 24px;
+    padding-bottom: 32px;
+}
+
+/* ===== Cabeçalho e menu ===== */
+.topo {
+    background: #1f2a44;
+}
+
+.topo-conteudo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.menu a {
+    color: #dbe3f5;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.menu-nome {
+    color: #9fb0d6;
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+    background: #1f2a44;
+    color: #9fb0d6;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 0.9rem;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+/* ===== Mensagens ===== */
+.mensagem-erro {
+    background: #fde8e8;
+    color: #9b1c1c;
+    border: 1px solid #f8b4b4;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.mensagem-info {
+    background: #e8f0fe;
+    color: #1e3a8a;
+    border: 1px solid #b6ccfb;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+/* ===== Lista de eventos ===== */
+.grelha-eventos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.cartao {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+.cartao img,
+.sem-imagem {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+.sem-imagem {
+    background: #d9dde5;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cartao-corpo {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.cartao-corpo h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.cartao-corpo p {
+    margin: 0;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+.preco {
+    font-weight: bold;
+    color: #111;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    align-self: flex-start;
+}
+
+.etiqueta-esgotado {
+    background: #fde8e8;
+    color: #9b1c1c;
+}
+
+.etiqueta-poucos {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.etiqueta-terminado {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.etiqueta-disponivel {
+    background: #def7ec;
+    color: #03543f;
+}
+
+.botao {
+    display: inline-block;
+    background: #1a56db;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 0;
+    cursor: pointer;
+    font-size: 1rem;
+    align-self: flex-start;
+}
+
+.botao:hover {
+    background: #1648b8;
+}
+
+/* ===== Página de um evento ===== */
+.evento {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.evento img,
+.evento .sem-imagem {
+    height: 320px;
+}
+
+.evento-corpo {
+    padding: 20px;
+}
+
+.evento-corpo h1 {
+    margin-top: 0;
+}
+
+.evento-dados {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+}
+
+.evento-dados li {
+    margin-bottom: 4px;
+}
+
+.descricao {
+    white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+    .evento img,
+    .evento .sem-imagem {
+        height: 200px;
+    }
+}
