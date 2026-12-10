@@ -9,7 +9,7 @@ require_once __DIR__ . "/../config/auth.php";
 </head>
 <body>
     <?php if (estaAutenticado()): ?>
-        <p>Olá, <?= htmlspecialchars($_SESSION["nome"]) ?>! | <a href="logout.php">Sair</a></p>
+        <p>Olá, <?= htmlspecialchars($_SESSION["nome"]) ?>! | <a href="perfil.php">O meu perfil</a> | <a href="logout.php">Sair</a></p>
     <?php else: ?>
         <p><a href="login.php">Entrar</a> | <a href="registo.php">Registar</a></p>
     <?php endif; ?>
