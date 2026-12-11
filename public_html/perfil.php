@@ -101,65 +101,66 @@ try {
     error_log("Erro no perfil: " . $e->getMessage());
     exit("De momento não é possível mostrar o perfil. Tente mais tarde.");
 }
+
+$tituloPagina = "O meu perfil";
+require_once __DIR__ . "/../config/cabecalho.php";
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <title>O meu perfil</title>
-</head>
-<body>
-    <p><a href="index.php">Início</a> | <a href="logout.php">Sair</a></p>
 
-    <h1>O meu perfil</h1>
+<h1>O meu perfil</h1>
 
-    <?php if ($mensagem !== ""): ?>
-        <p style="color: green;"><?= htmlspecialchars($mensagem) ?></p>
-    <?php endif; ?>
+<?php if ($mensagem !== ""): ?>
+    <p class="mensagem-ok"><?= htmlspecialchars($mensagem) ?></p>
+<?php endif; ?>
 
-    <?php if (!empty($erros)): ?>
-        <ul style="color: red;">
-            <?php foreach ($erros as $erro): ?>
-                <li><?= htmlspecialchars($erro) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+<?php if (!empty($erros)): ?>
+    <ul class="mensagem-erro lista-erros">
+        <?php foreach ($erros as $erro): ?>
+            <li><?= htmlspecialchars($erro) ?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
 
-    <p>Tipo de conta: <?= htmlspecialchars($utilizador["perfil"]) ?><br>
-       Registado em: <?= htmlspecialchars($utilizador["data_registo"]) ?></p>
+<p class="mensagem-info">
+    Tipo de conta: <strong><?= htmlspecialchars($utilizador["perfil"]) ?></strong>
+    &middot; Registado em <?= htmlspecialchars(date("d/m/Y", strtotime($utilizador["data_registo"]))) ?>
+</p>
 
-    <h2>Os meus dados</h2>
-    <form method="post" action="perfil.php">
-        <input type="hidden" name="acao" value="dados">
+<h2>Os meus dados</h2>
+<form method="post" action="/perfil.php" class="formulario">
+    <input type="hidden" name="acao" value="dados">
 
-        <label>Nome<br>
-            <input type="text" name="nome" value="<?= htmlspecialchars($utilizador["nome"]) ?>" required>
-        </label><br><br>
+    <label>Nome
+        <input type="text" name="nome" value="<?= htmlspecialchars($utilizador["nome"]) ?>" required>
+    </label>
 
-        <label>Email<br>
-            <input type="email" name="email" value="<?= htmlspecialchars($utilizador["email"]) ?>" required>
-        </label><br><br>
+    <label>Email
+        <input type="email" name="email" value="<?= htmlspecialchars($utilizador["email"]) ?>" required>
+    </label>
 
-        <button type="submit">Guardar dados</button>
-    </form>
+    <div class="acoes">
+        <button type="submit" class="botao">Guardar dados</button>
+    </div>
+</form>
 
-    <h2>Alterar password</h2>
-    <form method="post" action="perfil.php">
-        <input type="hidden" name="acao" value="password">
+<h2>Alterar password</h2>
+<form method="post" action="/perfil.php" class="formulario">
+    <input type="hidden" name="acao" value="password">
 
-        <label>Password atual<br>
-            <input type="password" name="atual" required>
-        </label><br><br>
+    <label>Password atual
+        <input type="password" name="atual" required>
+    </label>
 
-        <label>Nova password<br>
-            <input type="password" name="nova" required>
-        </label><br><br>
+    <label>Nova password
+        <input type="password" name="nova" required>
+    </label>
 
-        <label>Confirmar nova password<br>
-            <input type="password" name="nova2" required>
-        </label><br><br>
+    <label>Confirmar nova password
+        <input type="password" name="nova2" required>
+    </label>
 
-        <button type="submit">Alterar password</button>
-    </form>
-</body>
-</html>
+    <div class="acoes">
+        <button type="submit" class="botao">Alterar password</button>
+    </div>
+</form>
+
+<?php require_once __DIR__ . "/../config/rodape.php"; ?>

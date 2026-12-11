@@ -57,37 +57,38 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
+
+$tituloPagina = "Recuperar password";
+require_once __DIR__ . "/../config/cabecalho.php";
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <title>Recuperar password</title>
-</head>
-<body>
-    <h1>Recuperar password</h1>
 
-    <?php if ($erro !== ""): ?>
-        <p style="color: red;"><?= htmlspecialchars($erro) ?></p>
+<h1>Recuperar password</h1>
+
+<?php if ($erro !== ""): ?>
+    <p class="mensagem-erro"><?= htmlspecialchars($erro) ?></p>
+<?php endif; ?>
+
+<?php if ($enviado): ?>
+    <p class="mensagem-ok">Se existir uma conta com esse email, foi enviado um link para redefinir a password.</p>
+
+    <?php if ($corpoEmail !== ""): ?>
+        <h2>Simulação do email enviado</h2>
+        <pre class="formulario" style="white-space: pre-wrap; word-break: break-all;"><?= htmlspecialchars($corpoEmail) ?></pre>
     <?php endif; ?>
+<?php else: ?>
+    <p>Escreva o email da sua conta. Vai receber um link para definir uma nova password.</p>
 
-    <?php if ($enviado): ?>
-        <p style="color: green;">Se existir uma conta com esse email, foi enviado um link para redefinir a password.</p>
+    <form method="post" action="/recuperar.php" class="formulario">
+        <label>Email da conta
+            <input type="email" name="email" required>
+        </label>
 
-        <?php if ($corpoEmail !== ""): ?>
-            <h2>Simulação do email enviado</h2>
-            <pre style="border: 1px solid #999; padding: 10px;"><?= htmlspecialchars($corpoEmail) ?></pre>
-        <?php endif; ?>
-    <?php else: ?>
-        <form method="post" action="recuperar.php">
-            <label>Email da conta<br>
-                <input type="email" name="email" required>
-            </label><br><br>
+        <div class="acoes">
+            <button type="submit" class="botao">Enviar link</button>
+        </div>
+    </form>
+<?php endif; ?>
 
-            <button type="submit">Enviar link</button>
-        </form>
-    <?php endif; ?>
+<p><a href="/login.php">Voltar ao login</a></p>
 
-    <p><a href="login.php">Voltar ao login</a></p>
-</body>
-</html>
+<?php require_once __DIR__ . "/../config/rodape.php"; ?>

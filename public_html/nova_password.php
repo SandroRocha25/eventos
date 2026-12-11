@@ -58,45 +58,44 @@ try {
     error_log("Erro ao redefinir password: " . $e->getMessage());
     exit("De momento não é possível redefinir a password. Tente mais tarde.");
 }
+
+$tituloPagina = "Nova password";
+require_once __DIR__ . "/../config/cabecalho.php";
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <title>Nova password</title>
-</head>
-<body>
-    <h1>Definir nova password</h1>
 
-    <?php if ($sucesso): ?>
-        <p style="color: green;">Password alterada. Já pode <a href="login.php">iniciar sessão</a>.</p>
+<h1>Definir nova password</h1>
 
-    <?php elseif ($idUtilizador === null): ?>
-        <p style="color: red;">Este link é inválido ou já expirou.</p>
-        <p><a href="recuperar.php">Pedir um novo link</a></p>
+<?php if ($sucesso): ?>
+    <p class="mensagem-ok">Password alterada. Já pode <a href="/login.php">iniciar sessão</a>.</p>
 
-    <?php else: ?>
-        <?php if (!empty($erros)): ?>
-            <ul style="color: red;">
-                <?php foreach ($erros as $erro): ?>
-                    <li><?= htmlspecialchars($erro) ?></li>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
+<?php elseif ($idUtilizador === null): ?>
+    <p class="mensagem-erro">Este link é inválido ou já expirou.</p>
+    <p><a href="/recuperar.php">Pedir um novo link</a></p>
 
-        <form method="post" action="nova_password.php">
-            <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
-
-            <label>Nova password<br>
-                <input type="password" name="nova" required>
-            </label><br><br>
-
-            <label>Confirmar nova password<br>
-                <input type="password" name="nova2" required>
-            </label><br><br>
-
-            <button type="submit">Guardar password</button>
-        </form>
+<?php else: ?>
+    <?php if (!empty($erros)): ?>
+        <ul class="mensagem-erro lista-erros">
+            <?php foreach ($erros as $erro): ?>
+                <li><?= htmlspecialchars($erro) ?></li>
+            <?php endforeach; ?>
+        </ul>
     <?php endif; ?>
-</body>
-</html>
+
+    <form method="post" action="/nova_password.php" class="formulario">
+        <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
+
+        <label>Nova password
+            <input type="password" name="nova" required>
+        </label>
+
+        <label>Confirmar nova password
+            <input type="password" name="nova2" required>
+        </label>
+
+        <div class="acoes">
+            <button type="submit" class="botao">Guardar password</button>
+        </div>
+    </form>
+<?php endif; ?>
+
+<?php require_once __DIR__ . "/../config/rodape.php"; ?>

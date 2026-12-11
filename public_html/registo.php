@@ -1,6 +1,13 @@
 <?php
 require_once __DIR__ . "/../config/db.php";
+require_once __DIR__ . "/../config/auth.php";
 require_once __DIR__ . "/../config/funcoes.php";
+
+// Quem já tem login feito não precisa de criar conta
+if (estaAutenticado()) {
+    header("Location: /index.php");
+    exit;
+}
 
 $erros   = array();   // array associativo: campo => mensagem de erro
 $sucesso = false;
@@ -67,46 +74,47 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
+
+$tituloPagina = "Criar conta";
+require_once __DIR__ . "/../config/cabecalho.php";
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <title>Registo</title>
-</head>
-<body>
-    <h1>Criar conta</h1>
 
-    <?php if ($sucesso): ?>
-        <p style="color: green;">Conta criada com sucesso! Já pode iniciar sessão.</p>
-    <?php endif; ?>
+<h1>Criar conta</h1>
 
-    <?php if (!empty($erros)): ?>
-        <ul style="color: red;">
-            <?php foreach ($erros as $erro): ?>
-                <li><?= htmlspecialchars($erro) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+<?php if ($sucesso): ?>
+    <p class="mensagem-ok">Conta criada com sucesso! Já pode <a href="/login.php">iniciar sessão</a>.</p>
+<?php endif; ?>
 
-    <form method="post" action="registo.php">
-        <label>Nome<br>
-            <input type="text" name="nome" value="<?= htmlspecialchars($nome) ?>" required>
-        </label><br><br>
+<?php if (!empty($erros)): ?>
+    <ul class="mensagem-erro lista-erros">
+        <?php foreach ($erros as $erro): ?>
+            <li><?= htmlspecialchars($erro) ?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
 
-        <label>Email<br>
-            <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" required>
-        </label><br><br>
+<form method="post" action="/registo.php" class="formulario">
+    <label>Nome
+        <input type="text" name="nome" value="<?= htmlspecialchars($nome) ?>" required>
+    </label>
 
-        <label>Password<br>
-            <input type="password" name="password" required>
-        </label><br><br>
+    <label>Email
+        <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" required>
+    </label>
 
-        <label>Confirmar password<br>
-            <input type="password" name="password2" required>
-        </label><br><br>
+    <label>Password
+        <input type="password" name="password" required>
+    </label>
 
-        <button type="submit">Registar</button>
-    </form>
-</body>
-</html>
+    <label>Confirmar password
+        <input type="password" name="password2" required>
+    </label>
+
+    <div class="acoes">
+        <button type="submit" class="botao">Registar</button>
+    </div>
+</form>
+
+<p>Já tem conta? <a href="/login.php">Iniciar sessão</a></p>
+
+<?php require_once __DIR__ . "/../config/rodape.php"; ?>

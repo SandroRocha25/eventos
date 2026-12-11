@@ -49,32 +49,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $erro = "De momento não é possível iniciar sessão. Tente mais tarde.";
     }
 }
+
+$tituloPagina = "Iniciar sessão";
+require_once __DIR__ . "/../config/cabecalho.php";
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <title>Iniciar sessão</title>
-</head>
-<body>
-    <h1>Iniciar sessão</h1>
 
-    <?php if ($erro !== ""): ?>
-        <p style="color: red;"><?= htmlspecialchars($erro) ?></p>
-    <?php endif; ?>
+<h1>Iniciar sessão</h1>
 
-    <form method="post" action="login.php">
-        <label>Email<br>
-            <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" required>
-        </label><br><br>
+<?php if ($erro !== ""): ?>
+    <p class="mensagem-erro"><?= htmlspecialchars($erro) ?></p>
+<?php endif; ?>
 
-        <label>Password<br>
-            <input type="password" name="password" required>
-        </label><br><br>
+<form method="post" action="/login.php" class="formulario">
+    <label>Email
+        <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" required>
+    </label>
 
-        <button type="submit">Entrar</button>
-    </form>
-        <p><a href="recuperar.php">Esqueceu-se da password?</a></p>
-    <p>Ainda não tem conta? <a href="registo.php">Registe-se</a></p>
-</body>
-</html>
+    <label>Password
+        <input type="password" name="password" required>
+    </label>
+
+    <div class="acoes">
+        <button type="submit" class="botao">Entrar</button>
+        <a href="/recuperar.php">Esqueceu-se da password?</a>
+    </div>
+</form>
+
+<p>Ainda não tem conta? <a href="/registo.php">Registe-se</a></p>
+
+<?php require_once __DIR__ . "/../config/rodape.php"; ?>
