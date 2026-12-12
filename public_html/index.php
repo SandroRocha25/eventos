@@ -37,7 +37,7 @@ require_once __DIR__ . "/../config/cabecalho.php";
     <p class="mensagem-info">Ainda não há eventos publicados.</p>
 
 <?php else: ?>
-    <div class="grelha-eventos">
+    <div class="lista-eventos">
         <?php foreach ($eventos as $evento): ?>
             <?php
                 $terminado = strtotime($evento["data_evento"]) < time();
@@ -52,11 +52,11 @@ require_once __DIR__ . "/../config/cabecalho.php";
                     <div class="sem-imagem">Sem imagem</div>
                 <?php endif; ?>
 
-                <div class="cartao-corpo">
+                <div class="cartao-texto">
                     <h2><?= htmlspecialchars($evento["nome"]) ?></h2>
                     <p><?= htmlspecialchars(date("d/m/Y H:i", strtotime($evento["data_evento"]))) ?></p>
                     <p><?= htmlspecialchars($evento["local"]) ?></p>
-                    <p class="preco">
+                    <p class="cartao-preco">
                         <?= $evento["preco"] > 0
                             ? htmlspecialchars(number_format((float) $evento["preco"], 2, ",", ".")) . " €"
                             : "Grátis" ?>

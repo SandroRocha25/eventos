@@ -17,25 +17,25 @@ a {
     color: #1a56db;
 }
 
-.contentor {
+.caixa {
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
     padding: 0 16px;
 }
 
-main.contentor {
+main.caixa {
     flex: 1;
     padding-top: 24px;
     padding-bottom: 32px;
 }
 
 /* ===== Cabeçalho e menu ===== */
-.topo {
+.cabecalho {
     background: #1f2a44;
 }
 
-.topo-conteudo {
+.cabecalho-conteudo {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -45,7 +45,7 @@ main.contentor {
     padding-bottom: 12px;
 }
 
-.logo {
+.cabecalho-logo {
     color: #fff;
     font-size: 1.4rem;
     font-weight: bold;
@@ -171,7 +171,7 @@ main.contentor {
 }
 
 /* ===== Lista de eventos ===== */
-.grelha-eventos {
+.lista-eventos {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 20px;
@@ -202,7 +202,7 @@ main.contentor {
     justify-content: center;
 }
 
-.cartao-corpo {
+.cartao-texto {
     padding: 14px;
     display: flex;
     flex-direction: column;
@@ -210,18 +210,18 @@ main.contentor {
     flex: 1;
 }
 
-.cartao-corpo h2 {
+.cartao-texto h2 {
     margin: 0;
     font-size: 1.15rem;
 }
 
-.cartao-corpo p {
+.cartao-texto p {
     margin: 0;
     color: #4b5563;
     font-size: 0.95rem;
 }
 
-.preco {
+.cartao-preco {
     font-weight: bold;
     color: #111;
 }
@@ -285,25 +285,25 @@ main.contentor {
     height: 320px;
 }
 
-.evento-corpo {
+.evento-texto {
     padding: 20px;
 }
 
-.evento-corpo h1 {
+.evento-texto h1 {
     margin-top: 0;
 }
 
-.evento-dados {
+.evento-detalhes {
     list-style: none;
     padding: 0;
     margin: 0 0 16px 0;
 }
 
-.evento-dados li {
+.evento-detalhes li {
     margin-bottom: 4px;
 }
 
-.descricao {
+.evento-descricao {
     white-space: pre-line;
 }
 
@@ -336,12 +336,12 @@ main.contentor {
     border-radius: 6px;
 }
 
-.lista-erros {
+.mensagem-lista {
     list-style: disc inside;
     margin: 0 0 16px 0;
 }
 
-.tabela-contentor {
+.tabela-caixa {
     overflow-x: auto;
 }
 
@@ -395,37 +395,37 @@ main.contentor {
     border-radius: 6px;
 }
 
-.acoes {
+.formulario-botoes {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
 }
 
-.botao-secundario {
+.botao-cancelar {
     background: #6b7280;
 }
 
-.botao-secundario:hover {
+.botao-cancelar:hover {
     background: #4b5563;
 }
 
-.botao-perigo {
+.botao-apagar {
     background: #c81e1e;
 }
 
-.botao-perigo:hover {
+.botao-apagar:hover {
     background: #9b1c1c;
 }
 
-.miniatura {
+.formulario-miniatura {
     max-width: 200px;
     max-height: 130px;
     border-radius: 6px;
     margin: 4px 0;
 }
 
-.imagem-atual {
+.formulario-imagem {
     display: block;
     font-weight: normal;
     margin: 4px 0;

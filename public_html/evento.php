@@ -58,10 +58,10 @@ require_once __DIR__ . "/../config/cabecalho.php";
             <div class="sem-imagem">Sem imagem</div>
         <?php endif; ?>
 
-        <div class="evento-corpo">
+        <div class="evento-texto">
             <h1><?= htmlspecialchars($evento["nome"]) ?></h1>
 
-            <ul class="evento-dados">
+            <ul class="evento-detalhes">
                 <li><strong>Data:</strong> <?= htmlspecialchars(date("d/m/Y H:i", strtotime($evento["data_evento"]))) ?></li>
                 <li><strong>Local:</strong> <?= htmlspecialchars($evento["local"]) ?></li>
                 <li><strong>Preço por bilhete:</strong>
@@ -72,7 +72,7 @@ require_once __DIR__ . "/../config/cabecalho.php";
                 <li><strong>Bilhetes disponíveis:</strong> <?= (int) $evento["bilhetes_disponiveis"] ?></li>
             </ul>
 
-            <p class="descricao"><?= htmlspecialchars($evento["descricao"]) ?></p>
+            <p class="evento-descricao"><?= htmlspecialchars($evento["descricao"]) ?></p>
 
             <?php if ($terminado): ?>
                 <span class="etiqueta etiqueta-terminado">Este evento já terminou</span>

@@ -69,7 +69,7 @@ require_once __DIR__ . "/../config/cabecalho.php";
         <input type="password" name="password" required>
     </label>
 
-    <div class="acoes">
+    <div class="formulario-botoes">
         <button type="submit" class="botao">Entrar</button>
         <a href="/recuperar.php">Esqueceu-se da password?</a>
     </div>

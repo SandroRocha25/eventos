@@ -22,7 +22,7 @@ require_once __DIR__ . "/../../config/cabecalho.php";
 
 <h1>Utilizadores registados (<?= count($utilizadores) ?>)</h1>
 
-<div class="tabela-contentor">
+<div class="tabela-caixa">
     <table class="tabela">
         <thead>
             <tr>

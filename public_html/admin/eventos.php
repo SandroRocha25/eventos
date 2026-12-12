@@ -334,7 +334,7 @@ require_once __DIR__ . "/../../config/cabecalho.php";
     <?php if (empty($eventos) && !isset($erros["geral"])): ?>
         <p class="mensagem-info">Ainda não há eventos.</p>
     <?php elseif (!empty($eventos)): ?>
-        <div class="tabela-contentor">
+        <div class="tabela-caixa">
             <table class="tabela">
                 <thead>
                     <tr>
@@ -373,11 +373,11 @@ require_once __DIR__ . "/../../config/cabecalho.php";
     <p>Tem a certeza de que quer apagar o evento <strong><?= htmlspecialchars($evento["nome"]) ?></strong>?
        Esta ação não pode ser desfeita.</p>
 
-    <form method="post" action="/admin/eventos.php" class="acoes">
+    <form method="post" action="/admin/eventos.php" class="formulario-botoes">
         <input type="hidden" name="acao" value="apagar">
         <input type="hidden" name="id" value="<?= (int) $evento["id"] ?>">
-        <button type="submit" class="botao botao-perigo">Sim, apagar</button>
-        <a class="botao botao-secundario" href="/admin/eventos.php">Cancelar</a>
+        <button type="submit" class="botao botao-apagar">Sim, apagar</button>
+        <a class="botao botao-cancelar" href="/admin/eventos.php">Cancelar</a>
     </form>
 
 
@@ -386,7 +386,7 @@ require_once __DIR__ . "/../../config/cabecalho.php";
     <h1><?= ((int) $evento["id"] >= 1) ? "Editar evento" : "Novo evento" ?></h1>
 
     <?php if (!empty($errosCampos)): ?>
-        <ul class="mensagem-erro lista-erros">
+        <ul class="mensagem-erro mensagem-lista">
             <?php foreach ($errosCampos as $erro): ?>
                 <li><?= htmlspecialchars($erro) ?></li>
             <?php endforeach; ?>
@@ -423,18 +423,18 @@ require_once __DIR__ . "/../../config/cabecalho.php";
 
         <label>Imagem (JPG ou PNG, até 2 MB)
             <?php if ($evento["imagem"] !== null && $evento["imagem"] !== ""): ?>
-                <span class="imagem-atual">
+                <span class="formulario-imagem">
                     Imagem atual:<br>
-                    <img src="/uploads/<?= htmlspecialchars(basename($evento["imagem"])) ?>" alt="Imagem atual do evento" class="miniatura">
+                    <img src="/uploads/<?= htmlspecialchars(basename($evento["imagem"])) ?>" alt="Imagem atual do evento" class="formulario-miniatura">
                     <br>Escolha outra para a substituir.
                 </span>
             <?php endif; ?>
             <input type="file" name="imagem" accept="image/jpeg,image/png">
         </label>
 
-        <div class="acoes">
+        <div class="formulario-botoes">
             <button type="submit" class="botao">Guardar</button>
-            <a class="botao botao-secundario" href="/admin/eventos.php">Cancelar</a>
+            <a class="botao botao-cancelar" href="/admin/eventos.php">Cancelar</a>
         </div>
     </form>
 

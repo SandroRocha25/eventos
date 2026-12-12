@@ -18,9 +18,9 @@ $eAdmin = estaAutenticado() && $_SESSION["perfil"] === "admin";
     <link rel="stylesheet" href="/css/estilo.css">
 </head>
 <body>
-<header class="topo">
-    <div class="contentor topo-conteudo">
-        <a class="logo" href="/index.php">Eventos</a>
+<header class="cabecalho">
+    <div class="caixa cabecalho-conteudo">
+        <a class="cabecalho-logo" href="/index.php">Eventos</a>
 
         <nav class="menu">
             <!-- Grupo 1: navegação do site -->
@@ -48,7 +48,7 @@ $eAdmin = estaAutenticado() && $_SESSION["perfil"] === "admin";
     <?php if ($eAdmin): ?>
         <!-- Barra extra, só para administradores -->
         <div class="barra-admin">
-            <div class="contentor barra-admin-conteudo">
+            <div class="caixa barra-admin-conteudo">
                 <span class="barra-admin-titulo">Administradores</span>
                 <a href="/admin/eventos.php">Gerir eventos</a>
                 <a href="/admin/reservas.php">Reservas</a>
@@ -58,4 +58,4 @@ $eAdmin = estaAutenticado() && $_SESSION["perfil"] === "admin";
     <?php endif; ?>
 </header>
 
-<main class="contentor">
+<main class="caixa">

@@ -83,7 +83,7 @@ require_once __DIR__ . "/../config/cabecalho.php";
             <input type="email" name="email" required>
         </label>
 
-        <div class="acoes">
+        <div class="formulario-botoes">
             <button type="submit" class="botao">Enviar link</button>
         </div>
     </form>

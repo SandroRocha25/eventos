@@ -113,7 +113,7 @@ require_once __DIR__ . "/../config/cabecalho.php";
 <?php endif; ?>
 
 <?php if (!empty($erros)): ?>
-    <ul class="mensagem-erro lista-erros">
+    <ul class="mensagem-erro mensagem-lista">
         <?php foreach ($erros as $erro): ?>
             <li><?= htmlspecialchars($erro) ?></li>
         <?php endforeach; ?>
@@ -137,7 +137,7 @@ require_once __DIR__ . "/../config/cabecalho.php";
         <input type="email" name="email" value="<?= htmlspecialchars($utilizador["email"]) ?>" required>
     </label>
 
-    <div class="acoes">
+    <div class="formulario-botoes">
         <button type="submit" class="botao">Guardar dados</button>
     </div>
 </form>
@@ -158,7 +158,7 @@ require_once __DIR__ . "/../config/cabecalho.php";
         <input type="password" name="nova2" required>
     </label>
 
-    <div class="acoes">
+    <div class="formulario-botoes">
         <button type="submit" class="botao">Alterar password</button>
     </div>
 </form>
